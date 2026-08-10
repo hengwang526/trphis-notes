@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">知识花园连接图</title>
+  <desc id="desc">由数学、编程、生物研究和创意分享构成的抽象节点网络。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071b2b"/><stop offset="1" stop-color="#0d3443"/></linearGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2dd4bf"/><stop offset="1" stop-color="#38bdf8"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="1200" height="720" rx="32" fill="url(#bg)"/>
+  <g opacity=".13" stroke="#baf7ee"><path d="M0 120h1200M0 240h1200M0 360h1200M0 480h1200M0 600h1200M200 0v720M400 0v720M600 0v720M800 0v720M1000 0v720"/></g>
+  <g fill="none" stroke="url(#line)" stroke-width="3" opacity=".72"><path d="M195 185 505 350 310 545M505 350 855 180M505 350 890 530M855 180 890 530M310 545 890 530"/></g>
+  <g filter="url(#glow)"><circle cx="505" cy="350" r="58" fill="#2dd4bf"/><circle cx="195" cy="185" r="35" fill="#38bdf8"/><circle cx="855" cy="180" r="42" fill="#2dd4bf"/><circle cx="310" cy="545" r="39" fill="#38bdf8"/><circle cx="890" cy="530" r="47" fill="#2dd4bf"/></g>
+  <g fill="#e8fffc" font-family="ui-sans-serif, sans-serif" text-anchor="middle"><text x="505" y="357" font-size="24" font-weight="700">知识</text><text x="195" y="192" font-size="18">数学</text><text x="855" y="187" font-size="18">编程</text><text x="310" y="552" font-size="18">研究</text><text x="890" y="537" font-size="18">创意</text></g>
+</svg>

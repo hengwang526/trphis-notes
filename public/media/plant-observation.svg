@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 650" role="img" aria-labelledby="title desc">
+  <title id="title">植物叶片观察示意图</title>
+  <desc id="desc">青绿色叶片与叶脉的简洁科研插图。</desc>
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e6fbf4"/><stop offset="1" stop-color="#b8e9df"/></linearGradient><linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0f766e"/><stop offset="1" stop-color="#2dd4bf"/></linearGradient></defs>
+  <rect width="900" height="650" rx="28" fill="url(#bg)"/>
+  <circle cx="720" cy="125" r="62" fill="#fff" opacity=".65"/>
+  <path d="M185 515C205 295 360 112 700 108c-1 315-172 449-515 407Z" fill="url(#leaf)"/>
+  <path d="M183 518C340 365 478 269 687 126M335 383c-15-73-9-132 17-180M449 300c16 69 51 121 107 156M548 230c-7-43 1-79 22-110" fill="none" stroke="#d5fff4" stroke-width="10" stroke-linecap="round" opacity=".82"/>
+  <g fill="#0f4f4d" font-family="ui-sans-serif, sans-serif"><text x="58" y="76" font-size="24" font-weight="700">PLANT OBSERVATION</text><text x="58" y="108" font-size="16" opacity=".72">leaf morphology · sample illustration</text></g>
+</svg>

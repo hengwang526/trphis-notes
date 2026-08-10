@@ -1,0 +1,62 @@
+---
+title: 植物表型观察：从照片到可比较记录
+description: 一个将图片、观察条件和量化指标组织成科研笔记的轻量示例。
+date: 2026-08-07
+updated: 2026-08-09
+category: biology
+tags: [植物科学, 表型, 科研记录]
+cover: /media/plant-observation.svg
+featured: true
+sidebar:
+  order: 2
+---
+
+import Figure from '../../../components/media/Figure.astro';
+import Gallery from '../../../components/media/Gallery.astro';
+import YouTube from '../../../components/media/YouTube.astro';
+
+高质量观察记录需要同时回答三个问题：观察了什么、在什么条件下观察、如何把不同时间或样本进行比较。
+
+<Figure
+  src="/media/plant-observation.svg"
+  alt="青绿色植物叶片与叶脉的科研示意图"
+  caption="示例图：照片需要与样本编号、拍摄时间和尺度信息共同保存。"
+  credit="示例插图"
+/>
+
+## 建议记录的字段
+
+| 字段 | 示例 | 目的 |
+| --- | --- | --- |
+| sample_id | plant-2026-001 | 唯一标识样本 |
+| observed_at | 2026-08-07 09:30 | 对齐时间序列 |
+| scale | 10 px/mm | 将像素转换为长度 |
+| condition | 24°C, 16h light | 解释环境差异 |
+
+## 图像画廊
+
+<Gallery
+  label="科研笔记示例图"
+  columns={3}
+  images={[
+    { src: '/media/plant-observation.svg', alt: '植物叶片观察示意图', caption: '叶片形态' },
+    { src: '/media/knowledge-map.svg', alt: '知识节点网络示意图', caption: '数据关系' },
+    { src: '/media/mathematics-surface.svg', alt: '数学曲面示意图', caption: '量化模型' },
+  ]}
+/>
+
+## 从观察到假设
+
+```mermaid
+flowchart TD
+  A[标准化拍摄] --> B[记录元数据]
+  B --> C[提取表型指标]
+  C --> D[样本间比较]
+  D --> E[形成可检验假设]
+```
+
+## 延伸观看
+
+<YouTube id="WUvTyaaNkzM" title="3Blue1Brown：变化与导数的视觉解释" />
+
+外部视频只作为延伸材料；关键结论仍应以文字形式保留在笔记中，避免第三方内容失效后文章失去完整性。

@@ -1,0 +1,172 @@
+---
+import { mediaUrl } from '../../lib/site';
+
+interface GalleryImage {
+  src: string | { src: string };
+  alt: string;
+  caption?: string;
+}
+
+interface Props {
+  images: GalleryImage[];
+  columns?: 2 | 3 | 4;
+  label?: string;
+}
+
+const { images, columns = 2, label = '图片画廊' } = Astro.props;
+const normalized = images.map((image) => ({
+  ...image,
+  src: typeof image.src === 'string' ? mediaUrl(image.src) : image.src.src,
+}));
+---
+
+<garden-gallery class="garden-gallery" style={`--gallery-columns:${columns}`}>
+  <div class="gallery-grid" role="list" aria-label={label}>
+    {
+      normalized.map((image) => (
+        <figure role="listitem">
+          <button type="button" data-gallery-src={image.src} data-gallery-alt={image.alt}>
+            <img src={image.src} alt={image.alt} loading="lazy" decoding="async" />
+          </button>
+          {image.caption && <figcaption>{image.caption}</figcaption>}
+        </figure>
+      ))
+    }
+  </div>
+  <dialog aria-label="图片大图预览">
+    <button type="button" class="dialog-close" aria-label="关闭大图">×</button>
+    <img src="" alt="" />
+    <p></p>
+  </dialog>
+</garden-gallery>
+
+<script>
+  class GardenGallery extends HTMLElement {
+    connectedCallback() {
+      const dialog = this.querySelector('dialog');
+      const preview = dialog?.querySelector('img');
+      const caption = dialog?.querySelector('p');
+      if (!(dialog instanceof HTMLDialogElement) || !(preview instanceof HTMLImageElement)) return;
+
+      this.querySelectorAll<HTMLButtonElement>('[data-gallery-src]').forEach((button) => {
+        button.addEventListener('click', () => {
+          preview.src = button.dataset.gallerySrc ?? '';
+          preview.alt = button.dataset.galleryAlt ?? '';
+          if (caption) caption.textContent = button.dataset.galleryAlt ?? '';
+          dialog.showModal();
+        });
+      });
+
+      dialog.querySelector('.dialog-close')?.addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', (event) => {
+        if (event.target === dialog) dialog.close();
+      });
+    }
+  }
+
+  if (!customElements.get('garden-gallery')) customElements.define('garden-gallery', GardenGallery);
+</script>
+
+<style>
+  .garden-gallery {
+    display: block;
+    margin-block: 1.75rem;
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--gallery-columns), minmax(0, 1fr));
+    gap: 0.8rem;
+  }
+
+  figure {
+    margin: 0;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 0.9rem;
+    background: var(--garden-panel);
+    overflow: hidden;
+  }
+
+  figure button {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: zoom-in;
+  }
+
+  figure img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    transition: transform 200ms ease;
+  }
+
+  figure button:hover img {
+    transform: scale(1.025);
+  }
+
+  figcaption {
+    padding: 0.55rem 0.7rem;
+    color: var(--sl-color-gray-3);
+    font-size: 0.75rem;
+  }
+
+  dialog {
+    width: min(92vw, 72rem);
+    max-height: 90vh;
+    padding: 1rem;
+    color: var(--sl-color-white);
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 1rem;
+    background: var(--sl-color-bg);
+    box-shadow: 0 30px 90px rgb(0 0 0 / 48%);
+  }
+
+  dialog::backdrop {
+    background: rgb(0 8 14 / 76%);
+    backdrop-filter: blur(5px);
+  }
+
+  dialog img {
+    display: block;
+    max-width: 100%;
+    max-height: 76vh;
+    margin: auto;
+    border-radius: 0.7rem;
+  }
+
+  dialog p {
+    margin: 0.75rem 2rem 0 0;
+    color: var(--sl-color-gray-2);
+    font-size: 0.82rem;
+  }
+
+  .dialog-close {
+    position: absolute;
+    inset: 0.45rem 0.55rem auto auto;
+    display: grid;
+    place-items: center;
+    width: 2.2rem;
+    height: 2.2rem;
+    color: var(--sl-color-white);
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 999px;
+    background: var(--sl-color-bg-nav);
+    cursor: pointer;
+  }
+
+  @media (max-width: 48rem) {
+    .gallery-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 30rem) {
+    .gallery-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

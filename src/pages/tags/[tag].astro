@@ -1,0 +1,53 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { formatDate, isPublishedArticle, routeForEntry, sortByPublishedDate } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const entries = (await getCollection('docs')).filter(isPublishedArticle);
+  const tags = new Map<string, CollectionEntry<'docs'>[]>();
+  for (const entry of entries) {
+    for (const tag of entry.data.tags) tags.set(tag, [...(tags.get(tag) ?? []), entry]);
+  }
+  return [...tags.entries()].map(([tag, articles]) => ({
+    params: { tag },
+    props: { tag, articles: articles.sort(sortByPublishedDate) },
+  }));
+}
+
+interface Props {
+  tag: string;
+  articles: CollectionEntry<'docs'>[];
+}
+
+const { tag, articles } = Astro.props;
+---
+
+<StarlightPage
+  frontmatter={{
+    title: `标签：${tag}`,
+    description: `浏览带有“${tag}”标签的文章。`,
+    kind: 'page',
+  }}
+>
+  <p class="tag-summary">共 {articles.length} 篇已发布文章。</p>
+  <div class="tag-results">
+    {articles.map((entry) => (
+      <article>
+        <time datetime={entry.data.date?.toISOString()}>{formatDate(entry.data.date)}</time>
+        <h2><a href={routeForEntry(entry)}>{entry.data.title}</a></h2>
+        <p>{entry.data.description}</p>
+      </article>
+    ))}
+  </div>
+</StarlightPage>
+
+<style>
+  .tag-summary { color: var(--sl-color-gray-3); }
+  .tag-results { display: grid; gap: 0.9rem; margin-top: 1.5rem; }
+  .tag-results article { padding: 1.15rem; border: 1px solid var(--sl-color-hairline); border-radius: 0.9rem; background: var(--garden-panel); }
+  .tag-results time { color: var(--sl-color-gray-3); font-size: 0.72rem; }
+  .tag-results h2 { margin: 0.35rem 0; font-size: 1.1rem; }
+  .tag-results h2 a { color: var(--sl-color-white); text-decoration: none; }
+  .tag-results p { margin: 0; color: var(--sl-color-gray-2); font-size: 0.86rem; line-height: 1.65; }
+</style>

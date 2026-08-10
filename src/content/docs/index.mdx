@@ -1,0 +1,35 @@
+---
+title: Trphis的随想笔记
+description: 记录持续学习、知识积累、科学探索与个人成长的数字花园。
+kind: landing
+template: splash
+hero:
+  tagline: Welcome to Trphis’s knowledge garden. 在持续学习中积累知识，在科学探索中连接想法，并记录每一次成长。
+  actions:
+    - text: 开始探索
+      link: ./mathematics/
+      icon: right-arrow
+      variant: primary
+    - text: 了解这个花园
+      link: ./about/
+      icon: information
+      variant: minimal
+sidebar:
+  hidden: true
+pagefind: false
+---
+
+import CategoryGrid from '../../components/home/CategoryGrid.astro';
+import ContentShowcase from '../../components/home/ContentShowcase.astro';
+
+<div className="garden-manifesto">
+  <span>LEARN</span>
+  <i aria-hidden="true"></i>
+  <span>CONNECT</span>
+  <i aria-hidden="true"></i>
+  <span>CREATE</span>
+</div>
+
+<CategoryGrid />
+
+<ContentShowcase />

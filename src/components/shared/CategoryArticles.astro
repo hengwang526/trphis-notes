@@ -1,0 +1,91 @@
+---
+import { getCollection } from 'astro:content';
+import { formatDate, isPublishedArticle, routeForEntry, sortByPublishedDate, type Category } from '../../lib/site';
+
+interface Props {
+  category: Category;
+}
+
+const { category } = Astro.props;
+const articles = (await getCollection('docs'))
+  .filter((entry) => isPublishedArticle(entry) && entry.data.category === category)
+  .sort(sortByPublishedDate);
+---
+
+<div class="category-articles">
+  {
+    articles.map((entry) => (
+      <article>
+        <div class="article-card-meta">
+          <time datetime={entry.data.date?.toISOString()}>{formatDate(entry.data.date)}</time>
+          {entry.data.tags.length > 0 && <span>{entry.data.tags.slice(0, 2).join(' · ')}</span>}
+        </div>
+        <h2><a href={routeForEntry(entry)}>{entry.data.title}</a></h2>
+        <p>{entry.data.description}</p>
+        <a class="article-card-link" href={routeForEntry(entry)}>阅读全文 <span aria-hidden="true">→</span></a>
+      </article>
+    ))
+  }
+</div>
+
+<style>
+  .category-articles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  article {
+    display: flex;
+    flex-direction: column;
+    min-height: 15rem;
+    padding: 1.25rem;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 1rem;
+    background: var(--garden-panel);
+    box-shadow: var(--garden-shadow);
+  }
+
+  .article-card-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    color: var(--sl-color-gray-3);
+    font-size: 0.72rem;
+  }
+
+  h2 {
+    margin: 1rem 0 0.55rem;
+    padding: 0;
+    border: 0;
+    font-size: 1.16rem;
+  }
+
+  h2 a {
+    color: var(--sl-color-white);
+    text-decoration: none;
+  }
+
+  p {
+    margin: 0;
+    color: var(--sl-color-gray-2);
+    font-size: 0.88rem;
+    line-height: 1.7;
+  }
+
+  .article-card-link {
+    display: flex;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: 1rem;
+    color: var(--sl-color-accent-high);
+    text-decoration: none;
+  }
+
+  @media (max-width: 42rem) {
+    .category-articles {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

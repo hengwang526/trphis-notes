@@ -1,0 +1,44 @@
+---
+title: 一篇多媒体笔记应该如何保持克制
+description: 用图片、音频和视频补充文字，同时控制加载成本与长期失效风险。
+date: 2026-08-06
+updated: 2026-08-08
+category: other
+tags: [多媒体, 写作, 数字花园]
+cover: /media/knowledge-map.svg
+sidebar:
+  order: 2
+---
+
+import AudioPlayer from '../../../components/media/AudioPlayer.astro';
+import LocalVideo from '../../../components/media/LocalVideo.astro';
+import Bilibili from '../../../components/media/Bilibili.astro';
+
+多媒体内容应当服务于理解，而不是替代解释。一个简单原则是：即使外部资源暂时无法加载，文章的主要论点仍然成立。
+
+## 音频记录
+
+<AudioPlayer
+  src="https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex-roar.mp3"
+  title="音频播放器示例"
+  caption="正式使用时，把小型 MP3 放入 public/media 并填写相对路径。"
+/>
+
+## 本地视频接口
+
+<LocalVideo
+  src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+  caption="播放器支持本地 MP4/WebM、poster 封面和字幕轨道；这里使用公开示例媒体验证组件。"
+/>
+
+## Bilibili 嵌入
+
+<Bilibili bvid="BV1GJ411x7h7" title="Bilibili 响应式嵌入示例" />
+
+## 长期维护建议
+
+- 文章正文和关键图片保存在仓库中。
+- 大视频交给专业平台托管。
+- 音视频补充一句文本摘要。
+- 为图片写有意义的替代文字和图注。
+- 定期检查外部嵌入是否仍然可用。

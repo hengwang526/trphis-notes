@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 650" role="img" aria-labelledby="title desc">
+  <title id="title">可复现实验终端图</title><desc id="desc">显示输入、环境、代码和输出的终端风格示意图。</desc>
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#06141f"/><stop offset="1" stop-color="#0b3444"/></linearGradient></defs>
+  <rect width="1100" height="650" rx="30" fill="url(#bg)"/>
+  <rect x="70" y="64" width="960" height="522" rx="18" fill="#071b2b" stroke="#2dd4bf" stroke-opacity=".36" stroke-width="2"/>
+  <circle cx="105" cy="99" r="8" fill="#fb7185"/><circle cx="132" cy="99" r="8" fill="#fbbf24"/><circle cx="159" cy="99" r="8" fill="#2dd4bf"/>
+  <path d="M70 132h960" stroke="#2dd4bf" stroke-opacity=".25"/>
+  <g font-family="ui-monospace, monospace" font-size="24"><text x="112" y="190" fill="#789a9f">$ pnpm experiment --seed 42</text><text x="112" y="246" fill="#baf7ee">INPUT</text><text x="300" y="246" fill="#edfafa">data/sample-001.csv</text><text x="112" y="302" fill="#baf7ee">ENV</text><text x="300" y="302" fill="#edfafa">python 3.13 · numpy 2.x</text><text x="112" y="358" fill="#baf7ee">RUN</text><text x="300" y="358" fill="#edfafa">analysis.py</text><text x="112" y="414" fill="#baf7ee">OUTPUT</text><text x="300" y="414" fill="#edfafa">results/summary.json</text><text x="112" y="500" fill="#38bdf8">✓ experiment recorded and reproducible</text></g>
+</svg>

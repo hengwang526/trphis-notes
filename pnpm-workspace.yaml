@@ -1,0 +1,7 @@
+# pnpm 11 blocks dependency install scripts unless they are reviewed here.
+# Astro's build tool and image pipeline require these two well-known packages.
+allowBuilds:
+  esbuild: true
+  sharp: true
+
+verifyDepsBeforeRun: warn

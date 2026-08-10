@@ -1,0 +1,107 @@
+---
+import { getCollection } from 'astro:content';
+import DefaultFooter from '@astrojs/starlight/components/Footer.astro';
+import { relatedArticles, routeForEntry } from '../../lib/site';
+import MermaidLoader from './MermaidLoader.astro';
+
+const { entry } = Astro.locals.starlightRoute;
+const allEntries = await getCollection('docs');
+const related = entry.data.kind === 'article' ? relatedArticles(entry, allEntries) : [];
+---
+
+{
+  related.length > 0 && (
+    <aside class="related-notes" aria-labelledby="related-notes-title">
+      <p class="related-eyebrow">继续探索</p>
+      <h2 id="related-notes-title">相关笔记</h2>
+      <div class="related-grid">
+        {related.map((item) => (
+          <a href={routeForEntry(item)}>
+            <span>{item.data.title}</span>
+            <small>{item.data.description}</small>
+          </a>
+        ))}
+      </div>
+    </aside>
+  )
+}
+
+<DefaultFooter />
+
+<div class="garden-colophon" data-pagefind-ignore>
+  <span>在持续学习中积累知识，在科学探索中连接想法。</span>
+  <span>© {new Date().getFullYear()} Trphis的随想笔记</span>
+</div>
+
+<MermaidLoader />
+
+<style>
+  .related-notes {
+    margin-top: 3.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--sl-color-hairline);
+  }
+
+  .related-eyebrow {
+    margin: 0 0 0.25rem;
+    color: var(--sl-color-accent-high);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+  }
+
+  .related-notes h2 {
+    margin: 0 0 1rem;
+    color: var(--sl-color-white);
+    font-size: 1.25rem;
+  }
+
+  .related-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .related-grid a {
+    display: grid;
+    gap: 0.35rem;
+    padding: 1rem;
+    color: var(--sl-color-white);
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 0.85rem;
+    background: color-mix(in srgb, var(--sl-color-bg-nav) 70%, transparent);
+    text-decoration: none;
+    transition: transform 160ms ease, border-color 160ms ease;
+  }
+
+  .related-grid a:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--sl-color-accent) 45%, transparent);
+  }
+
+  .related-grid small {
+    color: var(--sl-color-gray-3);
+    line-height: 1.55;
+  }
+
+  .garden-colophon {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 2.5rem;
+    padding-block: 1.25rem;
+    color: var(--sl-color-gray-3);
+    border-top: 1px solid var(--sl-color-hairline);
+    font-size: 0.78rem;
+  }
+
+  @media (max-width: 40rem) {
+    .related-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .garden-colophon {
+      flex-direction: column;
+    }
+  }
+</style>

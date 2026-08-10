@@ -1,0 +1,45 @@
+---
+import { mediaUrl } from '../../lib/site';
+
+interface Props {
+  src: string;
+  poster?: string;
+  caption?: string;
+  tracks?: Array<{ src: string; srclang: string; label: string; default?: boolean }>;
+}
+
+const { src, poster, caption, tracks = [] } = Astro.props;
+---
+
+<figure class="media-frame">
+  <video controls preload="metadata" playsinline poster={poster ? mediaUrl(poster) : undefined}>
+    <source src={mediaUrl(src)} />
+    {tracks.map((track) => <track kind="captions" src={mediaUrl(track.src)} srclang={track.srclang} label={track.label} default={track.default} />)}
+    你的浏览器不支持 HTML5 视频。
+  </video>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .media-frame {
+    margin: 1.75rem 0;
+    padding: 0.45rem;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 1rem;
+    background: var(--garden-panel);
+    box-shadow: var(--garden-shadow);
+  }
+
+  video {
+    display: block;
+    width: 100%;
+    border-radius: 0.7rem;
+    background: #02090e;
+  }
+
+  figcaption {
+    padding: 0.6rem 0.35rem 0.15rem;
+    color: var(--sl-color-gray-3);
+    font-size: 0.78rem;
+  }
+</style>

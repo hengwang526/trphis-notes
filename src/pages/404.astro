@@ -1,0 +1,35 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { withBase } from '../lib/site';
+---
+
+<StarlightPage
+  hasSidebar={false}
+  frontmatter={{
+    title: '没有找到这页',
+    description: '请求的页面不存在，可能已经移动或尚未生长出来。',
+    kind: 'page',
+    template: 'splash',
+    pagefind: false,
+  }}
+>
+  <div class="not-found">
+    <p class="error-code">404 · LOST NOTE</p>
+    <h1>这条知识路径暂时没有内容</h1>
+    <p>页面可能已移动、链接可能有误，也可能这篇笔记还没有开始生长。</p>
+    <div>
+      <a class="primary" href={withBase('/')}>返回首页</a>
+      <a href={withBase('/tags/')}>浏览标签</a>
+    </div>
+  </div>
+</StarlightPage>
+
+<style>
+  .not-found { max-width: 42rem; margin: 9vh auto; text-align: center; }
+  .error-code { color: var(--sl-color-accent-high); font: 700 0.75rem/1 var(--sl-font-mono); letter-spacing: 0.16em; }
+  h1 { margin: 1rem 0; color: var(--sl-color-white); font-size: clamp(2rem, 6vw, 3.6rem); letter-spacing: -0.04em; }
+  .not-found > p:not(.error-code) { color: var(--sl-color-gray-2); line-height: 1.8; }
+  .not-found div { display: flex; justify-content: center; gap: 0.75rem; margin-top: 2rem; }
+  .not-found a { padding: 0.65rem 1rem; color: var(--sl-color-white); border: 1px solid var(--sl-color-hairline); border-radius: 999px; text-decoration: none; }
+  .not-found a.primary { color: #03201f; border-color: var(--sl-color-accent); background: var(--sl-color-accent); }
+</style>

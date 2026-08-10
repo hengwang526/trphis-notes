@@ -1,0 +1,222 @@
+---
+import { withBase } from '../../lib/site';
+
+const categories = [
+  {
+    title: '数学',
+    kicker: 'MATHEMATICS',
+    description: '数学概念、问题求解与理论探索，从直觉走向严谨。',
+    href: withBase('/mathematics/'),
+    icon: 'sigma',
+  },
+  {
+    title: '编程',
+    kicker: 'PROGRAMMING',
+    description: '编程笔记、算法、软件工具，以及可复现的代码实验。',
+    href: withBase('/programming/'),
+    icon: 'terminal',
+  },
+  {
+    title: '生物研究',
+    kicker: 'BIOLOGICAL RESEARCH',
+    description: '论文阅读、生物信息学、植物科学与科研过程记录。',
+    href: withBase('/biology/'),
+    icon: 'microscope',
+  },
+  {
+    title: '其他分享',
+    kicker: 'OTHER SHARING',
+    description: '书籍、摄影、生活感悟，以及值得收藏的有趣发现。',
+    href: withBase('/other/'),
+    icon: 'sparkles',
+  },
+];
+---
+
+<section class="category-overview" aria-labelledby="category-title">
+  <header class="section-heading">
+    <div>
+      <p>知识版图</p>
+      <h2 id="category-title">从四个方向持续生长</h2>
+    </div>
+    <span>每一篇笔记，都是未来思考的一个节点。</span>
+  </header>
+
+  <div class="category-grid">
+    {
+      categories.map((category, index) => (
+        <article class="category-card" style={`--card-index:${index}`}>
+          <div class="category-icon" aria-hidden="true">
+            {category.icon === 'sigma' && (
+              <svg viewBox="0 0 24 24"><path d="M18 4H6l6 8-6 8h12" /></svg>
+            )}
+            {category.icon === 'terminal' && (
+              <svg viewBox="0 0 24 24"><path d="m5 7 4 4-4 4M11 17h8" /></svg>
+            )}
+            {category.icon === 'microscope' && (
+              <svg viewBox="0 0 24 24"><path d="m9 3 4 4-3 3-4-4 3-3Zm3 6 3 3M5 21h14M8 21a7 7 0 0 1 7-7h2M16 5l3 3-3 3" /></svg>
+            )}
+            {category.icon === 'sparkles' && (
+              <svg viewBox="0 0 24 24"><path d="m12 3 1.2 4.8L18 9l-4.8 1.2L12 15l-1.2-4.8L6 9l4.8-1.2L12 3ZM19 15l.6 2.4L22 18l-2.4.6L19 21l-.6-2.4L16 18l2.4-.6L19 15Z" /></svg>
+            )}
+          </div>
+          <p class="category-kicker">{category.kicker}</p>
+          <h3>{category.title}</h3>
+          <p>{category.description}</p>
+          <a href={category.href}>
+            进入栏目
+            <span aria-hidden="true">→</span>
+          </a>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .category-overview {
+    margin-top: clamp(4rem, 9vw, 7.5rem);
+  }
+
+  .section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-heading p,
+  .category-kicker {
+    margin: 0 0 0.35rem;
+    color: var(--sl-color-accent-high);
+    font-size: 0.7rem;
+    font-weight: 750;
+    letter-spacing: 0.14em;
+  }
+
+  .section-heading h2 {
+    margin: 0;
+    color: var(--sl-color-white);
+    font-size: clamp(1.55rem, 3vw, 2.25rem);
+    letter-spacing: -0.025em;
+  }
+
+  .section-heading > span {
+    max-width: 24rem;
+    color: var(--sl-color-gray-3);
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+
+  .category-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .category-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 18rem;
+    padding: 1.35rem;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 1.1rem;
+    background: linear-gradient(145deg, var(--garden-panel-raised), var(--garden-panel));
+    box-shadow: var(--garden-shadow);
+    overflow: hidden;
+    transition: transform 180ms ease, border-color 180ms ease;
+  }
+
+  .category-card::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 2px;
+    background: linear-gradient(90deg, var(--sl-color-accent), transparent 72%);
+    opacity: 0.65;
+  }
+
+  .category-card:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--sl-color-accent) 42%, transparent);
+  }
+
+  .category-icon {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-bottom: 1.6rem;
+    color: var(--sl-color-accent-high);
+    border: 1px solid color-mix(in srgb, var(--sl-color-accent) 24%, transparent);
+    border-radius: 0.8rem;
+    background: color-mix(in srgb, var(--sl-color-accent) 9%, transparent);
+  }
+
+  .category-icon svg {
+    width: 1.35rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .category-card h3 {
+    margin: 0.2rem 0 0.7rem;
+    color: var(--sl-color-white);
+    font-size: 1.22rem;
+  }
+
+  .category-card > p:not(.category-kicker) {
+    margin: 0;
+    color: var(--sl-color-gray-2);
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+
+  .category-card a {
+    display: flex;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: 1.25rem;
+    color: var(--sl-color-white);
+    border-top: 1px solid var(--sl-color-hairline);
+    font-size: 0.86rem;
+    font-weight: 650;
+    text-decoration: none;
+  }
+
+  .category-card a span {
+    color: var(--sl-color-accent);
+    transition: transform 160ms ease;
+  }
+
+  .category-card a:hover span {
+    transform: translateX(3px);
+  }
+
+  @media (max-width: 68rem) {
+    .category-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .section-heading {
+      align-items: start;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .category-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .category-card {
+      min-height: 15rem;
+    }
+  }
+</style>

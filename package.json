@@ -1,0 +1,30 @@
+{
+  "name": "trphis-digital-garden",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.16.0",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "check": "astro check",
+    "build": "astro check && astro build && node scripts/verify-build.mjs",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.1.1",
+    "@astrojs/rss": "^4.0.12",
+    "@astrojs/starlight": "^0.39.0",
+    "@tailwindcss/vite": "^4.1.11",
+    "astro": "^6.0.0",
+    "katex": "^0.16.22",
+    "mermaid": "^11.10.1",
+    "rehype-katex": "^7.0.1",
+    "remark-math": "^6.0.0",
+    "tailwindcss": "^4.1.11"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "typescript": "^5.9.2"
+  }
+}

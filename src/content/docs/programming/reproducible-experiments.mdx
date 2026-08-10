@@ -1,0 +1,65 @@
+---
+title: 让一次代码实验可以被重新运行
+description: 用输入、环境、输出和记录四个维度，建立轻量但可靠的可复现实验习惯。
+date: 2026-08-08
+updated: 2026-08-09
+category: programming
+tags: [Python, 可复现性, 工程实践]
+cover: /media/code-terminal.svg
+featured: true
+sidebar:
+  order: 2
+---
+
+import Figure from '../../../components/media/Figure.astro';
+
+一次实验真正有价值，不仅因为它曾经成功运行，还因为未来的自己能够理解条件、重建环境并验证结果。
+
+<Figure
+  src="/media/code-terminal.svg"
+  alt="展示输入、程序、输出和记录关系的终端风格插图"
+  caption="把实验看成一条可追踪的数据流，而不是一串临时命令。"
+  credit="Trphis的随想笔记 · 示例插图"
+/>
+
+## 最小实验单元
+
+建议为每次实验明确保存四类信息：
+
+1. 输入数据及其版本；
+2. 可执行的代码；
+3. 依赖与运行环境；
+4. 输出结果和解释。
+
+```mermaid
+flowchart LR
+  A[输入数据] --> B[固定环境]
+  B --> C[执行代码]
+  C --> D[保存输出]
+  D --> E[解释与结论]
+  E -. 新问题 .-> A
+```
+
+## 一个简单的 Python 入口
+
+```python title="experiment.py" {9-11}
+from dataclasses import asdict, dataclass
+from pathlib import Path
+import json
+
+@dataclass(frozen=True)
+class Config:
+    seed: int = 42
+    sample_size: int = 100
+
+config = Config()
+Path("results").mkdir(exist_ok=True)
+Path("results/config.json").write_text(json.dumps(asdict(config), indent=2))
+```
+
+## 维护原则
+
+- 能用文本表达的配置不要只留在截图里。
+- 自动生成的结果与原始数据分开存放。
+- 对随机过程固定种子，但同时记录软件版本。
+- README 应写给三个月后的自己，而不是只写给今天的自己。

@@ -1,0 +1,252 @@
+---
+import { getCollection } from 'astro:content';
+import {
+  categoryLabels,
+  formatDate,
+  isPublishedArticle,
+  routeForEntry,
+  sortByPublishedDate,
+  sortByUpdatedDate,
+  type Category,
+} from '../../lib/site';
+
+const entries = (await getCollection('docs')).filter(isPublishedArticle);
+const latest = [...entries].sort(sortByPublishedDate).slice(0, 6);
+const updated = [...entries]
+  .filter((entry) => entry.data.updated)
+  .sort(sortByUpdatedDate)
+  .slice(0, 5);
+const featured = [...entries].filter((entry) => entry.data.featured).sort(sortByPublishedDate).slice(0, 3);
+---
+
+<section class="content-showcase" aria-labelledby="latest-title">
+  <div class="showcase-column showcase-latest">
+    <header>
+      <p>NEW NOTES</p>
+      <h2 id="latest-title">最新文章</h2>
+    </header>
+    <div class="article-list">
+      {
+        latest.map((entry, index) => (
+          <a href={routeForEntry(entry)} class="article-row">
+            <span class="article-index">{String(index + 1).padStart(2, '0')}</span>
+            <span class="article-copy">
+              <strong>{entry.data.title}</strong>
+              <small>{entry.data.description}</small>
+            </span>
+            <span class="article-details">
+              <em>{categoryLabels[entry.data.category as Category]}</em>
+              <time datetime={entry.data.date?.toISOString()}>{formatDate(entry.data.date)}</time>
+            </span>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="showcase-side">
+    <section aria-labelledby="updated-title">
+      <header>
+        <p>RECENTLY UPDATED</p>
+        <h2 id="updated-title">最近更新</h2>
+      </header>
+      <ol>
+        {updated.map((entry) => <li><a href={routeForEntry(entry)}>{entry.data.title}</a></li>)}
+      </ol>
+    </section>
+
+    <section class="featured-panel" aria-labelledby="featured-title">
+      <header>
+        <p>CURATED</p>
+        <h2 id="featured-title">精选内容</h2>
+      </header>
+      {
+        featured.length > 0 ? (
+          <div class="featured-list">
+            {featured.map((entry) => (
+              <a href={routeForEntry(entry)}>
+                <span>{categoryLabels[entry.data.category as Category]}</span>
+                <strong>{entry.data.title}</strong>
+                <small>{entry.data.description}</small>
+              </a>
+            ))}
+          </div>
+        ) : (
+          <p class="empty-state">在文章 frontmatter 中设置 <code>featured: true</code> 即可加入这里。</p>
+        )
+      }
+    </section>
+  </div>
+</section>
+
+<style>
+  .content-showcase {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(17rem, 0.8fr);
+    gap: 1rem;
+    margin-top: clamp(4rem, 9vw, 7rem);
+  }
+
+  .content-showcase > div,
+  .showcase-side > section {
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 1.1rem;
+    background: var(--garden-panel);
+  }
+
+  .showcase-column,
+  .showcase-side > section {
+    padding: clamp(1.1rem, 2.4vw, 1.65rem);
+  }
+
+  .showcase-side {
+    display: grid;
+    gap: 1rem;
+  }
+
+  header p {
+    margin: 0 0 0.25rem;
+    color: var(--sl-color-accent-high);
+    font-size: 0.68rem;
+    font-weight: 750;
+    letter-spacing: 0.14em;
+  }
+
+  header h2 {
+    margin: 0;
+    color: var(--sl-color-white);
+    font-size: 1.35rem;
+  }
+
+  .article-list {
+    margin-top: 1.2rem;
+  }
+
+  .article-row {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.85rem;
+    padding-block: 1rem;
+    color: inherit;
+    border-top: 1px solid var(--sl-color-hairline);
+    text-decoration: none;
+  }
+
+  .article-index {
+    color: var(--sl-color-gray-3);
+    font-family: var(--sl-font-mono);
+    font-size: 0.7rem;
+  }
+
+  .article-copy {
+    display: grid;
+    min-width: 0;
+    gap: 0.25rem;
+  }
+
+  .article-copy strong {
+    color: var(--sl-color-white);
+    font-size: 0.94rem;
+  }
+
+  .article-copy small {
+    color: var(--sl-color-gray-3);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .article-details {
+    display: grid;
+    justify-items: end;
+    gap: 0.25rem;
+    font-size: 0.7rem;
+  }
+
+  .article-details em {
+    color: var(--sl-color-accent-high);
+    font-style: normal;
+  }
+
+  .article-details time {
+    color: var(--sl-color-gray-3);
+  }
+
+  .showcase-side ol {
+    display: grid;
+    gap: 0.75rem;
+    margin: 1rem 0 0;
+    padding-inline-start: 1.2rem;
+  }
+
+  .showcase-side li {
+    color: var(--sl-color-gray-3);
+    font: 0.75rem var(--sl-font-mono);
+  }
+
+  .showcase-side li a {
+    color: var(--sl-color-gray-1);
+    font-family: var(--sl-font);
+    font-size: 0.86rem;
+    text-decoration: none;
+  }
+
+  .featured-list {
+    display: grid;
+    gap: 0.7rem;
+    margin-top: 1rem;
+  }
+
+  .featured-list a {
+    display: grid;
+    gap: 0.3rem;
+    padding: 0.85rem;
+    color: inherit;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 0.75rem;
+    background: color-mix(in srgb, var(--sl-color-accent) 4%, transparent);
+    text-decoration: none;
+  }
+
+  .featured-list span {
+    color: var(--sl-color-accent-high);
+    font-size: 0.66rem;
+  }
+
+  .featured-list strong {
+    color: var(--sl-color-white);
+    font-size: 0.88rem;
+  }
+
+  .featured-list small,
+  .empty-state {
+    color: var(--sl-color-gray-3);
+    font-size: 0.76rem;
+    line-height: 1.55;
+  }
+
+  @media (max-width: 58rem) {
+    .content-showcase {
+      grid-template-columns: 1fr;
+    }
+
+    .showcase-side {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .showcase-side {
+      grid-template-columns: 1fr;
+    }
+
+    .article-row {
+      grid-template-columns: 1.5rem minmax(0, 1fr);
+    }
+
+    .article-details {
+      display: none;
+    }
+  }
+</style>

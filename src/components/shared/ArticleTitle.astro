@@ -1,0 +1,83 @@
+---
+import { categoryLabels, formatDate, withBase, type Category } from '../../lib/site';
+
+const { entry } = Astro.locals.starlightRoute;
+const data = entry.data;
+const isArticle = data.kind === 'article';
+const category = data.category as Category | undefined;
+---
+
+<header class="article-heading" data-pagefind-meta={`title:${data.title}`}>
+  {isArticle && category && <p class="article-eyebrow">{categoryLabels[category]}</p>}
+  <h1 id="_top">{data.title}</h1>
+  {
+    isArticle && (
+      <div class="article-meta">
+        {data.date && <time datetime={data.date.toISOString()}>{formatDate(data.date)}</time>}
+        {data.updated && <span>更新于 {formatDate(data.updated)}</span>}
+        {data.tags?.length > 0 && (
+          <ul aria-label="文章标签">
+            {data.tags.map((tag) => (
+              <li>
+                <a href={withBase(`/tags/${tag}/`)} data-pagefind-filter={`tag:${tag}`}>
+                  #{tag}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    )
+  }
+</header>
+
+<style>
+  .article-heading {
+    margin-block: 0.75rem 1.75rem;
+  }
+
+  .article-eyebrow {
+    margin: 0 0 0.45rem;
+    color: var(--sl-color-accent-high);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+  }
+
+  h1 {
+    margin: 0;
+    color: var(--sl-color-white);
+    font-size: var(--sl-text-h1);
+    font-weight: 680;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+  }
+
+  .article-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.45rem 1rem;
+    margin-top: 0.85rem;
+    color: var(--sl-color-gray-3);
+    font-size: 0.82rem;
+  }
+
+  .article-meta ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .article-meta a {
+    display: inline-flex;
+    padding: 0.16rem 0.48rem;
+    color: var(--sl-color-accent-high);
+    border: 1px solid color-mix(in srgb, var(--sl-color-accent) 22%, transparent);
+    border-radius: 999px;
+    text-decoration: none;
+  }
+</style>

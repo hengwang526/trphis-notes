@@ -1,0 +1,39 @@
+<script>
+  const selector = '.mermaid-diagram';
+  let lastTheme = '';
+  let rendering = false;
+
+  async function renderDiagrams(force = false) {
+    if (rendering) return;
+    const diagrams = [...document.querySelectorAll<HTMLElement>(selector)];
+    if (diagrams.length === 0) return;
+
+    const theme = document.documentElement.dataset.theme === 'light' ? 'default' : 'dark';
+    if (!force && theme === lastTheme && diagrams.every((node) => node.dataset.processed)) return;
+
+    rendering = true;
+    const { default: mermaid } = await import('mermaid');
+
+    for (const diagram of diagrams) {
+      const source = diagram.dataset.mermaidSource ?? diagram.textContent ?? '';
+      diagram.dataset.mermaidSource = source;
+      diagram.removeAttribute('data-processed');
+      diagram.replaceChildren(document.createTextNode(source));
+    }
+
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme,
+      fontFamily: 'var(--sl-font)',
+    });
+    await mermaid.run({ nodes: diagrams });
+    lastTheme = theme;
+    rendering = false;
+  }
+
+  renderDiagrams();
+
+  const observer = new MutationObserver(() => renderDiagrams(true));
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+</script>

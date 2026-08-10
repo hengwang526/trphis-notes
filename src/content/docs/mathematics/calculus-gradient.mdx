@@ -1,0 +1,68 @@
+---
+title: 从导数到梯度：把变化率看成方向
+description: 从一元导数出发，用几何直觉、公式和代码理解多元函数的梯度。
+date: 2026-08-09
+updated: 2026-08-09
+category: mathematics
+tags: [微积分, 梯度, 优化]
+cover: /media/knowledge-map.svg
+featured: true
+sidebar:
+  order: 2
+---
+
+导数最朴素的含义是“局部变化率”。当输入从一个数扩展成多个变量时，变化率不再只有一个方向，梯度就成为组织这些方向信息的自然工具。
+
+## 从一元导数开始
+
+对函数 $f(x)$，导数定义为：
+
+$$
+f'(x)=\lim_{h\to 0}\frac{f(x+h)-f(x)}{h}.
+$$
+
+它给出了曲线在点 $x$ 附近的一阶线性近似：
+
+$$
+f(x+h)\approx f(x)+f'(x)h.
+$$
+
+## 多元函数中的方向
+
+设 $f(x,y)=x^2+2y^2$，梯度为：
+
+$$
+\nabla f(x,y)=\left(\frac{\partial f}{\partial x},\frac{\partial f}{\partial y}\right)=(2x,4y).
+$$
+
+在点 $(1,1)$，梯度是 $(2,4)$。它指向函数值上升最快的方向，而负梯度则是许多优化算法选择的下降方向。
+
+```mermaid
+flowchart LR
+  A[一元变化率] --> B[偏导数]
+  B --> C[梯度向量]
+  C --> D[方向导数]
+  C --> E[梯度下降]
+```
+
+## 用代码做一个小实验
+
+```python title="gradient_descent.py" {6}
+def gradient(x: float, y: float) -> tuple[float, float]:
+    return 2 * x, 4 * y
+
+x, y = 3.0, 2.0
+learning_rate = 0.1
+for _ in range(20):
+    dx, dy = gradient(x, y)
+    x -= learning_rate * dx
+    y -= learning_rate * dy
+
+print(x, y)
+```
+
+> 梯度不是“函数前进的方向”，而是当前位置上函数增长最快的方向。它依赖于所选择的坐标尺度和内积结构。
+
+## 下一步
+
+可以继续探索方向导数、Jacobian、Hessian，以及梯度下降在不同学习率下的收敛行为。
